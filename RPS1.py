@@ -13,7 +13,7 @@ def check_win(player,computer):
         return "It's a tie! :D"
     elif player=="rock":
         if computer=="scissors":
-            return "Rock smashes scrissors! You win! :0"
+            return "Rock smashes scissors! You win! :0"
         else:
             return "Paper covers rock! You lose. xDD"
     elif player=="paper":
@@ -27,6 +27,13 @@ def check_win(player,computer):
         else:
             return "Rock smashes scissors! You lose. XDDD"
 
-choices=get_choices()
-result=check_win(choices["player"],choices["computer"])  #accessing values through keys
-print(result)
+def play():
+    choices=get_choices()
+    result=check_win(choices["player"],choices["computer"])  #accessing values through keys
+    print(result)
+    print("Want to play again?(Y/N)")
+    a=input()
+    if a=="Y" or "y":
+        play()
+    else:
+        print("Thanks for playing the game :33")
